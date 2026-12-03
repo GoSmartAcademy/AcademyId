@@ -17,12 +17,14 @@ smart-academy/
 ├── js/
 │   ├── config.js           ISI URL + anon key Supabase di sini
 │   ├── supabase.js         login, sinkron data, upload ke Supabase
+│   ├── users.js            halaman Manajemen Pengguna (statistik, cari/filter, aksi massal, detail, ekspor)
 │   └── app.js              logika aplikasi (halaman, admin, kuis, sertifikat)
 ├── assets/img/             maskot, logo, dan background sirkuit
 ├── supabase/
 │   ├── schema.sql          tabel + keamanan (WAJIB dijalankan)
 │   ├── seed.sql            data awal M1-M6 (opsional)
-│   └── make_admin.sql      menjadikan satu akun sebagai admin
+│   ├── make_admin.sql      menjadikan satu akun sebagai admin
+│   └── upgrade_users.sql   UPGRADE Manajemen Pengguna untuk database yang sudah berjalan
 ├── .nojekyll
 ├── .gitignore
 └── README.md
@@ -35,6 +37,18 @@ smart-academy/
 
 Supabase tidak menyimpan file situs. Situs (HTML/CSS/JS) di-hosting GitHub Pages; Supabase hanya jadi
 database, login, dan penyimpanan gambar/PDF yang diunggah admin.
+
+## Upgrade Manajemen Pengguna (jika database Supabase sudah berjalan)
+
+1. Supabase > **SQL Editor > New query**, tempel seluruh isi `supabase/upgrade_users.sql`, klik **Run** (sekali saja, aman diulang).
+   Ini menambah kolom `email` dan `active` (status Aktif/Nonaktif) di tabel `profiles`, fungsi hapus akun oleh admin,
+   dan proteksi agar pengguna tidak bisa mengaktifkan ulang akunnya sendiri.
+2. Upload ke GitHub (timpa yang lama): `index.html`, `css/style.css`, `js/app.js`, `js/supabase.js`, dan file baru `js/users.js`.
+3. Buka situs, tekan **Ctrl+F5**. Fitur baru ada di Dashboard > **Pengguna**.
+
+Catatan: *Reset Password* mengirim email tautan reset ke pengguna (Supabase tidak mengizinkan admin mengatur sandi orang lain
+dari browser). *Nonaktifkan Akun* memblokir login; sesi yang sedang aktif baru berhenti saat pengguna login ulang.
+Pemasangan baru (database kosong) cukup menjalankan `supabase/schema.sql`, karena sudah memuat semua perubahan ini.
 
 ## A. Siapkan Supabase (sekitar 10 menit)
 

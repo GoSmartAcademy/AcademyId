@@ -11,8 +11,13 @@ create table if not exists public.profiles (
   name       text not null default '',
   role       text not null default 'peserta' check (role in ('peserta','trainer','admin')),
   av         text not null default '',
+  email      text,                              -- untuk Reset Password dari panel admin
+  active     boolean not null default true,     -- Aktif / Nonaktif
   created_at timestamptz not null default now()
 );
+-- Untuk database lama yang tabel profiles-nya sudah ada:
+alter table public.profiles add column if not exists email  text;
+alter table public.profiles add column if not exists active boolean not null default true;
 
 -- Fungsi bantu (security definer agar tidak memicu rekursi RLS)
 create or replace function public.my_role()
@@ -22,7 +27,12 @@ $$;
 
 create or replace function public.is_admin()
 returns boolean language sql security definer stable set search_path = public as $$
-  select coalesce((select role = 'admin' from public.profiles where id = auth.uid()), false)
+  select coalesce((select role = 'admin' and active from public.profiles where id = auth.uid()), false)
+$$;
+
+create or replace function public.my_active()
+returns boolean language sql security definer stable set search_path = public as $$
+  select coalesce((select active from public.profiles where id = auth.uid()), true)
 $$;
 
 alter table public.profiles enable row level security;
@@ -31,11 +41,11 @@ drop policy if exists profiles_select on public.profiles;
 create policy profiles_select on public.profiles for select
   using (id = auth.uid() or public.is_admin());
 
--- Pengguna boleh mengubah profilnya sendiri, tetapi TIDAK boleh mengubah role
+-- Pengguna boleh mengubah profilnya sendiri, tetapi TIDAK boleh mengubah role maupun status aktif
 drop policy if exists profiles_update_own on public.profiles;
 create policy profiles_update_own on public.profiles for update
   using (id = auth.uid())
-  with check (id = auth.uid() and role = public.my_role());
+  with check (id = auth.uid() and role = public.my_role() and active = public.my_active());
 
 -- Admin boleh mengubah semua profil (termasuk role)
 drop policy if exists profiles_update_admin on public.profiles;
@@ -46,12 +56,13 @@ create policy profiles_update_admin on public.profiles for update
 create or replace function public.handle_new_user()
 returns trigger language plpgsql security definer set search_path = public as $$
 begin
-  insert into public.profiles (id, username, name, role)
+  insert into public.profiles (id, username, name, role, email)
   values (
     new.id,
     split_part(new.email, '@', 1),
     coalesce(nullif(new.raw_user_meta_data ->> 'name', ''), split_part(new.email, '@', 1)),
-    'peserta'
+    'peserta',
+    new.email
   )
   on conflict (id) do nothing;
   return new;
@@ -171,3 +182,36 @@ create policy media_update on storage.objects for update to authenticated
   using (bucket_id = 'media' and ((storage.foldername(name))[1] = auth.uid()::text or public.is_admin()));
 create policy media_delete on storage.objects for delete to authenticated
   using (bucket_id = 'media' and ((storage.foldername(name))[1] = auth.uid()::text or public.is_admin()));
+
+-- ---------- 7. IZIN AKSES TABEL (GRANT) ----------
+-- Proyek Supabase baru tidak lagi otomatis memberi izin tabel ke role API.
+-- Tanpa ini muncul error "permission denied for table ...". Siapa boleh baca/ubah baris apa tetap diatur RLS di atas.
+grant usage on schema public to anon, authenticated;
+grant select                         on public.content  to anon, authenticated;
+grant insert, update, delete         on public.content  to authenticated;
+grant select                         on public.profiles to authenticated;
+-- Update dibatasi per kolom: email & created_at tidak bisa diubah dari browser (role & active dijaga RLS)
+revoke update on public.profiles from authenticated;
+grant update (username, name, role, av, active) on public.profiles to authenticated;
+grant select, insert, delete         on public.progress to authenticated;
+grant select, insert, update         on public.scores   to authenticated;
+grant execute on function public.is_admin(), public.my_role() to anon, authenticated;
+
+-- ---------- 8. MANAJEMEN PENGGUNA (admin) ----------
+-- Isi email profil lama dari auth.users (untuk tombol Reset Password)
+update public.profiles p set email = u.email
+  from auth.users u where u.id = p.id and (p.email is null or p.email = '');
+
+-- Hapus akun (beserta profil/progres/nilai lewat ON DELETE CASCADE). Hanya admin; tidak bisa menghapus diri sendiri.
+create or replace function public.admin_delete_users(ids uuid[])
+returns integer language plpgsql security definer set search_path = public, auth as $$
+declare n integer;
+begin
+  if not public.is_admin() then raise exception 'Hanya admin yang boleh menghapus pengguna'; end if;
+  delete from auth.users where id = any(ids) and id <> auth.uid();
+  get diagnostics n = row_count;
+  return n;
+end $$;
+revoke all on function public.admin_delete_users(uuid[]) from public, anon;
+grant execute on function public.admin_delete_users(uuid[]) to authenticated;
+grant execute on function public.my_active() to anon, authenticated;

@@ -18,6 +18,7 @@ smart-academy/
 │   ├── config.js           ISI URL + anon key Supabase di sini
 │   ├── supabase.js         login, sinkron data, upload ke Supabase
 │   ├── users.js            halaman Manajemen Pengguna (statistik, cari/filter, aksi massal, detail, ekspor)
+│   ├── pdfview.js          penampil PDF di buku + zona upload PDF untuk admin
 │   └── app.js              logika aplikasi (halaman, admin, kuis, sertifikat)
 ├── assets/img/             maskot, logo, dan background sirkuit
 ├── supabase/
@@ -49,6 +50,17 @@ database, login, dan penyimpanan gambar/PDF yang diunggah admin.
 Catatan: *Reset Password* mengirim email tautan reset ke pengguna (Supabase tidak mengizinkan admin mengatur sandi orang lain
 dari browser). *Nonaktifkan Akun* memblokir login; sesi yang sedang aktif baru berhenti saat pengguna login ulang.
 Pemasangan baru (database kosong) cukup menjalankan `supabase/schema.sql`, karena sudah memuat semua perubahan ini.
+
+## Materi PDF (halaman Pelatihan)
+
+- **Admin/pengelola:** Dashboard > **Materi** > *Tambah*. Isi *Judul bab*, pilih *Tipe materi* = **pdf**, lalu klik/seret file `.pdf`
+  (pratinjau muncul langsung). Klik **Simpan**; bab otomatis masuk ke **Daftar Isi** kursus yang dipilih.
+- **Peserta:** PDF tampil di halaman kanan buku dengan kontrol halaman, zoom, sesuaikan lebar, dan layar penuh
+  (keyboard: panah kiri/kanan, tanda + dan -). Tombol *Sebelumnya* dan *Tandai* tetap di bawah.
+- Penampil memakai PDF.js dari CDN jsDelivr (dimuat hanya saat ada PDF). Jika CDN tidak terjangkau, otomatis
+  memakai penampil bawaan browser.
+- Batas ukuran: **10 MB** (Supabase Storage, bucket `media`) atau **2,5 MB** (mode demo tanpa Supabase).
+- Tidak ada perubahan SQL untuk fitur ini; bucket `media` dari `supabase/schema.sql` sudah mengizinkan PDF.
 
 ## A. Siapkan Supabase (sekitar 10 menit)
 

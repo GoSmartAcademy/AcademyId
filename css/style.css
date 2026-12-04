@@ -266,3 +266,19 @@ footer{background:#040B24}
 @media(max-width:1000px){.ustat{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.ustat{grid-template-columns:1fr}.sdl{grid-template-columns:1fr}.uhb .btn{flex:1}#toasts{left:12px;right:12px;top:76px}}
 @media(prefers-reduced-motion:reduce){.sod,#toasts .toast,.ubar{animation:none;transition:none}}
+
+/* ===== Materi: teks + video + PDF sekaligus ===== */
+.mx{margin-top:24px}
+.mxh{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:800 12.5px 'Plus Jakarta Sans',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#1D4ED8}
+.mxh .i{width:18px;height:18px}
+.vid{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#040B24;box-shadow:0 0 0 1px rgba(37,99,235,.35),0 12px 30px -10px rgba(37,99,235,.5),0 0 28px rgba(56,189,248,.16)}
+.vid iframe,.vid video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.pdfc{border:1px solid #BFD3FF;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 10px 26px -12px rgba(10,30,92,.28)}
+.pdfh{display:flex;align-items:center;gap:12px;padding:12px 14px;background:linear-gradient(90deg,#EAF1FF,#F6F9FF);border-bottom:1px solid #D6E3FF;flex-wrap:wrap}
+.pdfh>div{flex:1;min-width:150px}.pdfh b{display:block;font-size:14px;color:#0A1E5C}.pdfh small{color:#64748B;font-size:12px}
+.pdfi{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#2563EB,#38BDF8);color:#fff;box-shadow:0 6px 14px -4px rgba(37,99,235,.6)}
+.pdff{display:block;width:100%;height:60vh;min-height:360px;border:0;background:#F1F5F9}
+.tg{display:inline-flex;gap:5px;align-items:center}.tg .i{width:15px;height:15px}
+.pfs{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 8px;padding:10px 12px;border:1px dashed #93B4FF;border-radius:12px;font-size:13px;color:#334155;background:#F5F9FF}
+.pfs .i{width:16px;height:16px}
+@media(max-width:860px){.pdff{height:50vh}.mx{margin-top:20px}}

@@ -17,15 +17,13 @@ smart-academy/
 ├── js/
 │   ├── config.js           ISI URL + anon key Supabase di sini
 │   ├── supabase.js         login, sinkron data, upload ke Supabase
-│   ├── users.js            halaman Manajemen Pengguna (statistik, cari/filter, aksi massal, detail, ekspor)
-│   ├── pdfview.js          penampil PDF di buku + zona upload PDF untuk admin
 │   └── app.js              logika aplikasi (halaman, admin, kuis, sertifikat)
 ├── assets/img/             maskot, logo, dan background sirkuit
 ├── supabase/
 │   ├── schema.sql          tabel + keamanan (WAJIB dijalankan)
 │   ├── seed.sql            data awal M1-M6 (opsional)
-│   ├── make_admin.sql      menjadikan satu akun sebagai admin
-│   └── upgrade_users.sql   UPGRADE Manajemen Pengguna untuk database yang sudah berjalan
+│   ├── migrate_media.sql   (opsional) rapikan materi lama ke format teks+video+PDF
+│   └── make_admin.sql      menjadikan satu akun sebagai admin
 ├── .nojekyll
 ├── .gitignore
 └── README.md
@@ -38,29 +36,6 @@ smart-academy/
 
 Supabase tidak menyimpan file situs. Situs (HTML/CSS/JS) di-hosting GitHub Pages; Supabase hanya jadi
 database, login, dan penyimpanan gambar/PDF yang diunggah admin.
-
-## Upgrade Manajemen Pengguna (jika database Supabase sudah berjalan)
-
-1. Supabase > **SQL Editor > New query**, tempel seluruh isi `supabase/upgrade_users.sql`, klik **Run** (sekali saja, aman diulang).
-   Ini menambah kolom `email` dan `active` (status Aktif/Nonaktif) di tabel `profiles`, fungsi hapus akun oleh admin,
-   dan proteksi agar pengguna tidak bisa mengaktifkan ulang akunnya sendiri.
-2. Upload ke GitHub (timpa yang lama): `index.html`, `css/style.css`, `js/app.js`, `js/supabase.js`, dan file baru `js/users.js`.
-3. Buka situs, tekan **Ctrl+F5**. Fitur baru ada di Dashboard > **Pengguna**.
-
-Catatan: *Reset Password* mengirim email tautan reset ke pengguna (Supabase tidak mengizinkan admin mengatur sandi orang lain
-dari browser). *Nonaktifkan Akun* memblokir login; sesi yang sedang aktif baru berhenti saat pengguna login ulang.
-Pemasangan baru (database kosong) cukup menjalankan `supabase/schema.sql`, karena sudah memuat semua perubahan ini.
-
-## Materi PDF (halaman Pelatihan)
-
-- **Admin/pengelola:** Dashboard > **Materi** > *Tambah*. Isi *Judul bab*, pilih *Tipe materi* = **pdf**, lalu klik/seret file `.pdf`
-  (pratinjau muncul langsung). Klik **Simpan**; bab otomatis masuk ke **Daftar Isi** kursus yang dipilih.
-- **Peserta:** PDF tampil di halaman kanan buku dengan kontrol halaman, zoom, sesuaikan lebar, dan layar penuh
-  (keyboard: panah kiri/kanan, tanda + dan -). Tombol *Sebelumnya* dan *Tandai* tetap di bawah.
-- Penampil memakai PDF.js dari CDN jsDelivr (dimuat hanya saat ada PDF). Jika CDN tidak terjangkau, otomatis
-  memakai penampil bawaan browser.
-- Batas ukuran: **10 MB** (Supabase Storage, bucket `media`) atau **2,5 MB** (mode demo tanpa Supabase).
-- Tidak ada perubahan SQL untuk fitur ini; bucket `media` dari `supabase/schema.sql` sudah mengizinkan PDF.
 
 ## A. Siapkan Supabase (sekitar 10 menit)
 
@@ -117,6 +92,13 @@ Branch: `main` / `(root)` > Save**. Situs aktif di `https://USERNAME.github.io/s
   progres, nilai, dan profilnya sendiri, dan tidak bisa mengubah role.
 - Menghapus akun pengguna: Supabase > Authentication > Users. Reset sandi peserta: tombol
   *Lupa kata sandi?* di halaman Masuk, atau lewat Authentication > Users.
+
+## Materi: teks + video + PDF sekaligus
+
+Di Dashboard > Materi, satu materi bisa berisi **teks deskripsi**, **link video** (YouTube, Vimeo, Google Drive,
+atau file .mp4), dan **PDF** (maks 10 MB) secara bersamaan. Semuanya opsional; isi yang kamu butuhkan saja.
+Di halaman buku, urutannya teks, lalu video, lalu PDF (bisa dibaca di tempat, dibuka, atau diunduh).
+Materi lama tetap tampil. Untuk merapikan data lama di database, jalankan `supabase/migrate_media.sql` (opsional).
 
 ## Keamanan: yang sudah dan belum
 

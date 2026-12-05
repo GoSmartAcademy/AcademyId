@@ -119,3 +119,19 @@ Belum (batasan desain):
 
 Buka `index.html` langsung di browser (mode demo), atau jalankan server statis (disarankan):
 `python3 -m http.server 8000` lalu buka <http://localhost:8000>.
+
+## Editor soal kuis (baru)
+
+Di Dashboard Admin > Kuis > Tambah/Edit, soal tidak lagi diketik dalam satu kotak dengan tanda `|`.
+Setiap soal punya kartu sendiri:
+
+- kolom pertanyaan, lalu 2 sampai 5 pilihan jawaban (tombol **+ Tambah pilihan** / ×)
+- klik bulatan di kiri pilihan untuk menandai jawaban yang benar (berubah hijau)
+- tombol ↑ ↓ untuk memindah urutan, **Salin** untuk menggandakan soal, **Hapus** untuk membuang soal
+- **+ Tambah soal** untuk soal berikutnya, **Tempel banyak soal** untuk memasukkan banyak soal sekaligus
+  dengan format lama (`Pertanyaan | A | B | C | D | Kunci`)
+- saat Simpan, soal yang belum lengkap (tanpa pertanyaan, tanpa kunci, atau pilihan kurang dari 2)
+  ditandai merah dan belum bisa tersimpan sebelum diperbaiki
+
+Format data soal tidak berubah (`{q, o, k}`), jadi tidak ada SQL Supabase yang perlu dijalankan ulang
+dan kuis lama tetap terbaca. Yang berubah hanya `js/app.js` dan `css/style.css`.

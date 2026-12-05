@@ -1,0 +1,65 @@
+/* Sertifikat Program — gaya tambahan (admin editor + pratinjau peserta). Tidak mengubah css/style.css. */
+.ccp{max-width:1080px}
+.ccsub{color:var(--t2,#475569);font-size:13.5px;line-height:1.55;margin:0 0 12px}
+.ccs{background:#fff;border:1px solid var(--bd,#E2E8F0);border-top:4px solid var(--b2,#1D4ED8);border-radius:18px;padding:20px;margin-bottom:18px;box-shadow:0 10px 30px -14px rgba(10,30,92,.18)}
+.ccs h3{margin:0 0 6px;font-size:17px;color:var(--n,#0A1E5C)}
+.cchd{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ccdirty{font-size:12px;font-weight:600;color:#92400E;background:#FEF3C7;border-radius:999px;padding:3px 10px}
+.ccrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0 0}
+.ccrow2{display:flex;gap:10px;align-items:center;margin-top:6px}
+.ccinfo{font-size:12.5px;color:var(--t2,#475569)}
+.ccwarn{color:#B45309}
+.ccfl{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:600;color:var(--n,#0A1E5C)}
+.ccp .ccti,.ccp select.ccti{width:100%;padding:9px 12px;border:1.5px solid var(--bd,#E2E8F0);border-radius:10px;font:14px Inter,system-ui,sans-serif;background:#fff;color:#0F172A}
+.ccp .ccti:focus{outline:0;border-color:var(--b,#2563EB);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.ccp input[type=text],.ccp input[type=number]{padding-left:12px}
+.ccp input[type=range]{width:100%;padding:0;height:auto;border:0;accent-color:var(--b,#2563EB);flex:1}
+.ccp input[type=color].cccol{width:46px;height:38px;padding:2px;border:1.5px solid var(--bd,#E2E8F0);border-radius:10px;cursor:pointer;background:#fff;flex:0 0 auto}
+.ccp input[type=checkbox],.ccp input[type=radio]{width:18px;height:18px;padding:0;accent-color:var(--b,#2563EB);flex:0 0 auto;display:inline-block}
+.ccp select{width:100%}
+/* editor */
+.cced{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);gap:18px;align-items:start}
+.ccpv{position:relative;border:1px solid var(--bd,#E2E8F0);border-radius:12px;overflow:hidden;background:repeating-conic-gradient(#EEF2FA 0 25%,#fff 0 50%) 0 0/18px 18px;line-height:0;user-select:none;-webkit-user-select:none}
+.cccv{display:block;width:100%;height:auto}
+.ccl{position:absolute;inset:0;pointer-events:none}
+.cch{position:absolute;border:1.5px dashed rgba(37,99,235,.85);background:rgba(37,99,235,.07);border-radius:5px;cursor:move;pointer-events:auto;touch-action:none;min-width:12px;min-height:12px}
+.cch:hover{background:rgba(37,99,235,.14)}
+.cch.sel{border-style:solid;border-color:#1D4ED8;background:rgba(37,99,235,.1);box-shadow:0 0 0 3px rgba(37,99,235,.28)}
+.ccgd{position:absolute;top:0;bottom:0;left:50%;width:0;border-left:1.5px dashed #F59E0B;pointer-events:none}
+.ccctl{display:flex;flex-direction:column;gap:12px;background:var(--ice,#F8F9FA);border:1px solid var(--bd,#E2E8F0);border-radius:14px;padding:14px}
+.ccchips{display:flex;gap:6px;flex-wrap:wrap}
+.ccchip{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;border:1.5px solid var(--bd,#E2E8F0);background:#fff;color:var(--n,#0A1E5C);font:600 12.5px Inter,system-ui,sans-serif;cursor:pointer;transition:.2s}
+.ccchip i{width:7px;height:7px;border-radius:50%;background:#16A34A}
+.ccchip:hover{border-color:var(--b,#2563EB)}
+.ccchip.on{background:var(--b2,#1D4ED8);border-color:var(--b2,#1D4ED8);color:#fff}
+.ccgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cctg{display:flex;gap:9px;align-items:center;font-size:13px;color:#0F172A;cursor:pointer}
+.ccseg{display:inline-flex;border:1.5px solid var(--bd,#E2E8F0);border-radius:10px;overflow:hidden;background:#fff;margin-top:6px}
+.ccseg label{cursor:pointer}
+.ccseg input{position:absolute;opacity:0;width:0;height:0}
+.ccseg span{display:block;padding:8px 12px;font:600 12.5px Inter,system-ui,sans-serif;color:var(--n,#0A1E5C)}
+.ccseg input:checked+span{background:var(--b2,#1D4ED8);color:#fff}
+.ccseg input:focus-visible+span{outline:2px solid var(--cy,#38BDF8);outline-offset:-2px}
+.ccdp{display:flex;gap:6px;align-items:center;font-size:12.5px;font-weight:600;color:var(--n,#0A1E5C)}
+.ccdp span{margin-right:4px}
+.ccdp button{width:34px;height:34px;border-radius:9px;border:1.5px solid var(--bd,#E2E8F0);background:#fff;color:var(--n,#0A1E5C);font-size:15px;cursor:pointer}
+.ccdp button:hover{border-color:var(--b,#2563EB);background:#EFF4FF}
+/* syarat kelulusan */
+.ccrules{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:10px}
+.ccrl{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--bd,#E2E8F0);border-radius:12px;padding:12px;cursor:pointer;background:#fff;transition:.2s}
+.ccrl:has(input:checked){border-color:var(--b2,#1D4ED8);background:#EFF4FF;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.ccrl span{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--n,#0A1E5C)}
+.ccrl small{font-size:12px;font-weight:400;color:var(--t2,#475569);line-height:1.45}
+.ccbar{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 18px}
+.ccp [hidden]{display:none!important}
+/* pratinjau peserta (modal) */
+.ccv h3{margin:0 0 4px;color:var(--n,#0A1E5C)}
+.ccvw{position:relative;border:1px solid var(--bd,#E2E8F0);border-radius:12px;overflow:hidden;background:#F1F5FB;line-height:0;margin-top:10px;box-shadow:0 18px 40px -20px rgba(10,30,92,.4)}
+.ccld{line-height:1.5;padding:70px 20px;text-align:center;color:var(--t2,#475569);font-size:14px;display:flex;gap:10px;justify-content:center;align-items:center}
+.ccsp{width:18px;height:18px;border-radius:50%;border:3px solid #BFD3FF;border-top-color:var(--b2,#1D4ED8);animation:ccspin .8s linear infinite}
+@keyframes ccspin{to{transform:rotate(360deg)}}
+.cca{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px}
+.cca .btn[disabled]{opacity:.55;pointer-events:none}
+.ccv .ccsub{margin:0}
+@media(max-width:900px){.cced{grid-template-columns:1fr}.ccgrid{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){.ccsp{animation-duration:2s}}

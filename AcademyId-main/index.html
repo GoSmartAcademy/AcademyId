@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Smart Academy: LMS digitalisasi bisnis UMKM"><meta name="theme-color" content="#040B24">
+<title>Smart Academy — LMS Digitalisasi Bisnis</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/certificate.css"></head><body><div id="app"><div id="boot" style="font:16px/1.6 system-ui,sans-serif;max-width:560px;margin:15vh auto;padding:0 20px;text-align:center;color:#0A1E5C">Memuat Smart Academy…</div></div><div id="guide"></div><div id="modal"></div>
+<script>
+(function(){
+function show(t,d){var b=document.getElementById('boot');if(!b)return;b.style.color='#B91C1C';b.innerHTML='<b>'+t+'</b><br><small style="color:#334155">'+d+'</small>'}
+window.addEventListener('error',function(e){var t=e.target;
+ if(t&&(t.tagName==='SCRIPT'||t.tagName==='LINK')){var u=t.src||t.href||'';if(/config\.js|supabase\.min\.js|fonts\.googleapis/.test(u))return;
+  show('File tidak ditemukan: '+u.replace(location.origin,''),'Pastikan folder css/, js/, dan assets/ ikut ter-upload ke GitHub dan berada di folder yang sama dengan index.html (bukan di dalam folder lain). Nama file harus persis sama (huruf kecil).');return}
+ if(!t||t===window)show('Terjadi kesalahan: '+(e.message||'tidak diketahui'),'Buka Console browser (F12) untuk detail, lalu kirim ke pengembang.')},true);
+setTimeout(function(){show('Aplikasi belum tampil','Periksa koneksi internet, lalu tekan Ctrl+F5. Jika tetap kosong, buka F12 > Console dan lihat pesan merah.')},6000);
+})();
+</script>
+<script src="js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/supabase.js"></script>
+<script src="js/users.js"></script>
+<script src="js/app.js"></script>
+<script src="js/certificate.js"></script></body></html>
